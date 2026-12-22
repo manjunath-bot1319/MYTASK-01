@@ -1,0 +1,192 @@
+
+/* CSS VARIABLES */
+:root {
+    --primary: #5b5bd6;
+    --background: #f4f6fb;
+    --white: #ffffff;
+    --text: #25283a;
+
+    --high: #ffe0e0;
+    --medium: #fff0c2;
+    --low: #d9f7e5;
+}
+
+/* GENERAL STYLING */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+/* HEADER */
+.header {
+    background: var(--white);
+    padding: 25px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.header p {
+    color: #777;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+/* ADD TASK FORM */
+.add-task {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+}
+
+.add-task h2 {
+    margin-bottom: 18px;
+}
+
+form {
+    display: flex;
+    gap: 12px;
+}
+
+input, select {
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+input {
+    flex: 1;
+}
+
+button {
+    padding: 13px 22px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* KANBAN BOARD */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.column {
+    background: #e9ebf4;
+    padding: 18px;
+    border-radius: 12px;
+    min-height: 350px;
+}
+
+.column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.column-header h2 {
+    font-size: 19px;
+}
+
+.count {
+    background: var(--white);
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* TASK CARDS */
+.task-card {
+    background: var(--white);
+    padding: 18px;
+    border-radius: 9px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.task-card h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.task-card p {
+    font-size: 13px;
+    color: #777;
+    margin-top: 12px;
+}
+
+/* PRIORITY LABELS */
+.priority {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.priority-high {
+    background: var(--high);
+    color: #c0392b;
+}
+
+.priority-medium {
+    background: var(--medium);
+    color: #a66b00;
+}
+
+.priority-low {
+    background: var(--low);
+    color: #16834a;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+@media (max-width: 700px) {
+
+    .header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    .board {
+        grid-template-columns: 1fr;
+    }
+}
