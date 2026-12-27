@@ -1,17 +1,12 @@
-
-/* CSS VARIABLES */
 :root {
-    --primary: #5b5bd6;
-    --background: #f4f6fb;
-    --white: #ffffff;
-    --text: #25283a;
-
+    --primary: #5b5ce2;
+    --background: #f4f5fb;
     --high: #ffe0e0;
-    --medium: #fff0c2;
+    --medium: #fff0c9;
     --low: #d9f7e5;
+    --text: #252641;
 }
 
-/* GENERAL STYLING */
 * {
     margin: 0;
     padding: 0;
@@ -24,73 +19,78 @@ body {
     color: var(--text);
 }
 
-/* HEADER */
 .header {
-    background: var(--white);
-    padding: 25px 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    background: #252641;
+    color: white;
+    padding: 25px 8%;
 }
 
-.logo {
-    font-size: 28px;
-    font-weight: bold;
-    color: var(--primary);
+.header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
 }
 
 .header p {
-    color: #777;
+    color: #c8c9df;
 }
 
-/* MAIN CONTAINER */
 .container {
     max-width: 1200px;
     margin: 35px auto;
     padding: 0 20px;
 }
 
-/* ADD TASK FORM */
-.add-task {
-    background: var(--white);
+.add-section {
+    background: white;
     padding: 25px;
     border-radius: 12px;
     margin-bottom: 30px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
 }
 
-.add-task h2 {
+.add-section h2 {
     margin-bottom: 18px;
 }
 
-form {
+#task-form {
     display: flex;
     gap: 12px;
 }
 
-input, select {
+#task-form input,
+#task-form select {
     padding: 13px;
     border: 1px solid #ddd;
     border-radius: 7px;
     font-size: 15px;
+    min-width: 0;
 }
 
-input {
+#task-form input {
+    flex: 2;
+}
+
+#task-form select {
     flex: 1;
 }
 
 button {
-    padding: 13px 22px;
-    background: var(--primary);
-    color: white;
     border: none;
-    border-radius: 7px;
-    font-size: 15px;
     cursor: pointer;
+    border-radius: 7px;
+    font-weight: bold;
 }
 
-/* KANBAN BOARD */
+#task-form button {
+    background: var(--primary);
+    color: white;
+    padding: 13px 22px;
+}
+
+#task-form button:hover {
+    background: #4142b9;
+}
+
 .board {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -98,95 +98,122 @@ button {
 }
 
 .column {
-    background: #e9ebf4;
+    background: #e9eaf4;
     padding: 18px;
     border-radius: 12px;
-    min-height: 350px;
+    min-height: 400px;
 }
 
-.column-header {
+.column h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 18px;
 }
 
-.column-header h2 {
-    font-size: 19px;
-}
-
-.count {
-    background: var(--white);
+.task-count {
+    background: white;
     padding: 5px 11px;
     border-radius: 20px;
-    font-weight: bold;
+    font-size: 14px;
 }
 
-/* TASK CARDS */
+.task-list {
+    min-height: 300px;
+}
+
 .task-card {
-    background: var(--white);
-    padding: 18px;
+    background: white;
+    padding: 16px;
     border-radius: 9px;
-    margin-bottom: 15px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    margin-bottom: 14px;
+    box-shadow: 0 2px 7px rgba(0,0,0,0.05);
+    border-left: 4px solid var(--primary);
 }
 
-.task-card h3 {
+.task-title {
     font-size: 16px;
     margin-bottom: 12px;
+    overflow-wrap: anywhere;
+    cursor: text;
 }
 
-.task-card p {
-    font-size: 13px;
-    color: #777;
-    margin-top: 12px;
-}
-
-/* PRIORITY LABELS */
 .priority {
     display: inline-block;
-    padding: 5px 12px;
+    padding: 5px 10px;
     border-radius: 20px;
     font-size: 12px;
     font-weight: bold;
+    margin-bottom: 12px;
 }
 
 .priority-high {
     background: var(--high);
-    color: #c0392b;
+    color: #c62828;
 }
 
 .priority-medium {
     background: var(--medium);
-    color: #a66b00;
+    color: #946000;
 }
 
 .priority-low {
     background: var(--low);
-    color: #16834a;
+    color: #187442;
 }
 
-/* FOOTER */
+.task-date {
+    color: #777;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.task-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.task-actions button {
+    padding: 7px 10px;
+    background: #eeeef8;
+    color: #333;
+    font-size: 12px;
+}
+
+.task-actions .delete-btn {
+    background: #ffe2e2;
+    color: #c62828;
+}
+
+.task-actions button:hover {
+    opacity: 0.75;
+}
+
 footer {
     text-align: center;
-    padding: 25px;
+    padding: 30px 10px;
     color: #777;
 }
 
-/* MOBILE RESPONSIVE DESIGN */
+/* Responsive layout */
 @media (max-width: 700px) {
-
-    .header {
-        flex-direction: column;
-        gap: 10px;
-        text-align: center;
-    }
-
-    form {
-        flex-direction: column;
-    }
-
     .board {
         grid-template-columns: 1fr;
+    }
+
+    #task-form {
+        flex-direction: column;
+    }
+
+    #task-form input,
+    #task-form select,
+    #task-form button {
+        width: 100%;
+    }
+
+    .column {
+        min-height: 250px;
     }
 }
